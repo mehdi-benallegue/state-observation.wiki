@@ -21,3 +21,23 @@ The AttitudeEstimator has a number of covariance parameters describing how much 
 
 - ``offset``: @Mehdi how to interpret this one? (default: 0,0,0)
 - ``sampling_time``: time between two control cycles (_e.g._ 0.005 for HRP-4)
+
+## Example
+
+In a first simulation on the ``HRP4Comanoid/sim_mc_udp.cnoid`` project, the estimator has a constant offset in the lateral direction. A quick check in the Python console revealed a first problem:
+
+```python
+Python 2.7.6 (default, Nov 13 2018, 12:50:15) 
+[GCC 4.8.4]
+>>> ae.getProperties()
+{'state_init_cov': '1e-08', 'state_cov': '3e-14', 'gyr_cov': '1e-10', 'lin_acc_cov': '1e-13', 'sampling_time': '0.002', 'ori_acc_cov': '0.003', 'compensateMode': '1', 'debug_level': '0', 'acc_cov': '0.003', 'offset': '0,0,0'}
+```
+
+The sampling time of HRP-4 is ``0.005`` rather than ``0.002``. This being fixed, the main cause for the constant offset was the covariance on gyro measurements which was too low (_i.e._ the estimator trusts them too much). We lowered it to 1e-6, also lowering ``state_init_cov`` to 1e-4:
+
+```python
+>>> ae.setProperty("state_init_cov", "1e-4")
+True
+>>> ae.setProperty("gyr_cov", "1e-6")
+True
+```
