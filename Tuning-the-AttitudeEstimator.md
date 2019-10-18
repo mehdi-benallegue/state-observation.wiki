@@ -41,3 +41,9 @@ True
 >>> ae.setProperty("gyr_cov", "1e-6")
 True
 ```
+
+Here is the plot used to debug this:
+
+![image](https://user-images.githubusercontent.com/1189580/67081410-0c1a7f00-f1d2-11e9-9739-09f2834edf2c.png)
+
+Convergence of the estimator happens after we set ``gyr_cov`` to its new value. Oscillations in the end are some walking motions.
